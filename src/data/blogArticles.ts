@@ -2,6 +2,58 @@ import { BlogArticle } from '../types/blog';
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: 'how-to-look-up-scotsman-ice-machine-serial-number',
+    title: 'How to Look Up Your Scotsman Ice Machine Serial Number',
+    seoTitle: 'How to Look Up Your Scotsman Ice Machine Serial Number (Guide)',
+    subtitle: 'Locate your Scotsman data plate, decode model number letters and voltage suffixes, and pull exact OEM replacement parts diagrams using your serial number.',
+    excerpt: 'Need OEM parts or warranty info? Learn where to find your Scotsman ice machine serial plate, how to decode the model number, and when to replace an aging unit.',
+    metaDescription: 'Need OEM parts or warranty info? Learn where to find your Scotsman ice machine serial plate, how to decode the model number, and when to replace an aging unit.',
+    category: 'Maintenance & Service',
+    readTime: '3 min read',
+    publishDate: 'December 10, 2026',
+    author: {
+      name: 'Marcus Vance',
+      role: 'Commercial Foodservice Equipment Consultant & Certified AHRI Specialist',
+    },
+    heroImage: '',
+    tags: ['Scotsman Serial Number', 'Scotsman Model Number', 'Scotsman Parts Lookup', 'Ice Machine Maintenance', 'OEM Parts'],
+    sections: [
+      {
+        id: 'where-to-find-scotsman-serial-plate',
+        heading: 'Where to Find Your Scotsman Serial Plate',
+        paragraphs: [
+          'Before ordering replacement parts or checking factory warranty coverage, you need the exact model and serial number printed on your Scotsman specification data plate. On modular Scotsman cubers and nugget makers (such as the Prodigy Plus MC0522MAX-1A or NS0922A-1A), look first on the exterior rear metal panel. If the machine sits flush against a kitchen wall, remove the front upper panel or open the louvered front service door—most commercial models also feature a duplicate metallic data sticker mounted on the inner frame behind the splash curtain or inside the electrical control compartment.',
+          'On compact undercounter units like the UC2024SA-1A or CU2026MA-1E, open the front bin door and inspect the upper interior lip above the ice chute or the lower front louver panel. Many newer Scotsman Prodigy units also print a QR code directly on the front smart board or data plate that links straight to model-specific manuals.',
+        ],
+      },
+      {
+        id: 'how-to-read-scotsman-model-number',
+        heading: 'How to Read Your Scotsman Model Number',
+        paragraphs: [
+          'Decoding a Scotsman model number tells you your machine’s ice style, nominal capacity, cabinet width, cooling method, and electrical voltage at a glance. Take a real example from our directory, MC0630MR-32A:',
+          '• Series & Ice Type Prefix (MC, NS, UC, CU): Identifies the product family—for example, MC for Prodigy modular cubers, NS for continuous nugget makers, and UC/CU for self-contained undercounters.',
+          '• Capacity & Cabinet Width (0630): The first two digits indicate approximate nominal production class (~600 lbs/day, AHRI-rated at 540 lbs/day), while the last two digits show cabinet width in inches (22", 30", or 48").',
+          '• Cube Size & Condenser Cooling (M / R): Letters immediately following the width specify ice shape (M = Medium cube, S = Small/Half cube) and condenser type (A = Air-Cooled, W = Water-Cooled, R = Remote Air-Cooled).',
+          '• Voltage & Engineering Revision (-32A): The hyphenated suffix identifies electrical supply (-1 = 115V single-phase, -32 = 208–230V single-phase, -3 = 208–230V 3-phase) followed by the series revision letter.',
+        ],
+      },
+      {
+        id: 'using-serial-number-for-parts',
+        heading: 'How to Use the Serial Number to Find Parts & Warranty Status',
+        paragraphs: [
+          'Never order internal refrigeration components using only the base model number. Manufacturers frequently update water pumps, control boards, and purge solenoids mid-production, creating critical "serial number breakpoints." Entering your complete 10-to-12-character serial number into Scotsman’s official online Parts & Warranty lookup portal—or sharing it with a factory-authorized distributor—pinpoints the exact engineering revision, manufacture date, and remaining 3-year parts/labor or 5-year compressor/evaporator warranty coverage so you receive guaranteed-fit OEM parts on the first shipment.',
+        ],
+      },
+      {
+        id: 'scotsman-replacement-cta',
+        heading: 'Need Help Finding a Replacement Machine? Contact Us',
+        paragraphs: [
+          'If your Scotsman serial lookup reveals expired warranty coverage alongside a failing compressor or pitted evaporator plate, sinking $1,800+ into repairs rarely makes sense. Use our "Contact Us" form today with your current model number—our specialists will match an identical-footprint, ENERGY STAR® certified replacement machine at wholesale pricing.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'how-much-does-a-commercial-ice-machine-cost-2026-pricing-guide',
     title: 'How Much Does a Commercial Ice Machine Cost? (2026 Pricing Guide)',
     subtitle: 'Complete 2026 capital pricing breakdown for undercounter units, modular heads, remote condenser plants, storage bins, water filtration, and hidden installation expenses.',
