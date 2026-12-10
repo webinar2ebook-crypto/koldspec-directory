@@ -19,8 +19,10 @@ export interface ArticleSection {
 export interface BlogArticle {
   slug: string;
   title: string;
+  seoTitle?: string;
   subtitle: string;
   excerpt: string;
+  metaDescription?: string;
   category: 'Buying Guides' | 'Energy Efficiency' | 'Equipment Standards' | 'Kitchen Operations' | 'Equipment Comparisons' | 'Operating Costs' | 'Maintenance & Service';
   readTime: string;
   publishDate: string;

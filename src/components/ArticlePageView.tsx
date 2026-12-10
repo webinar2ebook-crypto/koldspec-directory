@@ -25,6 +25,8 @@ export const ArticlePageView: React.FC<ArticlePageViewProps> = ({
   // Schema.org Article / BlogPosting structured data + meta description injection
   useEffect(() => {
     const articleUrl = `${DOMAIN}/blog/${article.slug}`;
+    const resolvedTitle = article.seoTitle || article.title;
+    const resolvedDesc = article.metaDescription || article.excerpt;
     const metaDesc = document.querySelector('meta[name="description"]');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -32,15 +34,15 @@ export const ArticlePageView: React.FC<ArticlePageViewProps> = ({
     const prevOgTitle = ogTitle?.getAttribute('content') || '';
     const prevOgDesc = ogDesc?.getAttribute('content') || '';
 
-    if (metaDesc) metaDesc.setAttribute('content', article.excerpt);
-    if (ogTitle) ogTitle.setAttribute('content', article.title);
-    if (ogDesc) ogDesc.setAttribute('content', article.excerpt);
+    if (metaDesc) metaDesc.setAttribute('content', resolvedDesc);
+    if (ogTitle) ogTitle.setAttribute('content', resolvedTitle);
+    if (ogDesc) ogDesc.setAttribute('content', resolvedDesc);
 
     const schemaData = {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
       'headline': article.title,
-      'description': article.excerpt,
+      'description': resolvedDesc,
       'image': `${DOMAIN}/og-image.jpg`,
       'datePublished': '2026-11-20T08:00:00+00:00',
       'dateModified': '2026-11-20T08:00:00+00:00',

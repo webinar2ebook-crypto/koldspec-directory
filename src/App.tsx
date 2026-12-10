@@ -216,10 +216,15 @@ export default function App() {
       const slug = location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
       const article = BLOG_ARTICLES.find((a) => a.slug === slug);
       if (article) {
-        document.title = `${article.title} | KoldSpec Guides`;
-        if (canonical) {
-          canonical.setAttribute('href', `${DOMAIN}/blog/${article.slug}`);
-        }
+        const resolvedTitle = article.seoTitle || `${article.title} | KoldSpec Guides`;
+        const resolvedDesc = article.metaDescription || article.excerpt;
+        const articleUrl = `${DOMAIN}/blog/${article.slug}`;
+        document.title = resolvedTitle;
+        if (canonical) canonical.setAttribute('href', articleUrl);
+        if (metaDesc) metaDesc.setAttribute('content', resolvedDesc);
+        if (ogTitle) ogTitle.setAttribute('content', resolvedTitle);
+        if (ogDesc) ogDesc.setAttribute('content', resolvedDesc);
+        if (ogUrl) ogUrl.setAttribute('content', articleUrl);
       }
     } else if (location.pathname.startsWith('/guides/500-lb-1000-lb-ice-machines')) {
       const guideTitle = '500 lb vs. 1000 lb Commercial Ice Machine Buyer’s Guide | KoldSpec';
