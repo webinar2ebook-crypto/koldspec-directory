@@ -24,6 +24,7 @@ import { BlogIndexView } from './components/BlogIndexView';
 import { ArticlePageView } from './components/ArticlePageView';
 import { QuotePageView } from './components/QuotePageView';
 import { CapacityGuideHubView } from './components/CapacityGuideHubView';
+import { LegalPageView } from './components/LegalPageView';
 import { BLOG_ARTICLES } from './data/blogArticles';
 import { BarChart3, Database, Trash2, CheckCircle2, Download, Globe, FileCode } from 'lucide-react';
 import {
@@ -126,6 +127,10 @@ export default function App() {
   const [notification, setNotification] = useState<string | null>(null);
 
   const slugMap = useMemo(() => buildMachineSlugMap(machines), [machines]);
+
+  const isLegalRoute =
+    location.pathname.startsWith('/privacy-policy') ||
+    location.pathname.startsWith('/terms-of-service');
 
   const activeNavView: 'directory' | 'table' | 'standards' | 'blog' | 'quote' = useMemo(() => {
     if (location.pathname.startsWith('/blog') || location.pathname.startsWith('/guides')) return 'blog';
@@ -237,6 +242,28 @@ export default function App() {
       if (ogTitle) ogTitle.setAttribute('content', guideTitle);
       if (ogDesc) ogDesc.setAttribute('content', guideDesc);
       if (ogUrl) ogUrl.setAttribute('content', guideUrl);
+    } else if (location.pathname.startsWith('/privacy-policy')) {
+      const privacyTitle = 'Privacy Policy | KoldSpec';
+      const privacyDesc =
+        'Privacy Policy for KoldSpec (KoldSpec.com). Learn how KoldSpec handles inquiries, complies with Canada’s Anti-Spam Legislation (CASL), and sends commercial emails only with consent.';
+      const privacyUrl = `${DOMAIN}/privacy-policy`;
+      document.title = privacyTitle;
+      if (canonical) canonical.setAttribute('href', privacyUrl);
+      if (metaDesc) metaDesc.setAttribute('content', privacyDesc);
+      if (ogTitle) ogTitle.setAttribute('content', privacyTitle);
+      if (ogDesc) ogDesc.setAttribute('content', privacyDesc);
+      if (ogUrl) ogUrl.setAttribute('content', privacyUrl);
+    } else if (location.pathname.startsWith('/terms-of-service')) {
+      const termsTitle = 'Terms of Service | KoldSpec';
+      const termsDesc =
+        'Terms of Service for KoldSpec (KoldSpec.com), including commercial ice machine directory terms, CASL compliance, and contact details (info@koldspec.com).';
+      const termsUrl = `${DOMAIN}/terms-of-service`;
+      document.title = termsTitle;
+      if (canonical) canonical.setAttribute('href', termsUrl);
+      if (metaDesc) metaDesc.setAttribute('content', termsDesc);
+      if (ogTitle) ogTitle.setAttribute('content', termsTitle);
+      if (ogDesc) ogDesc.setAttribute('content', termsDesc);
+      if (ogUrl) ogUrl.setAttribute('content', termsUrl);
     } else if (location.pathname.startsWith('/blog')) {
       const blogTitle = 'Commercial Ice Equipment Buying Guides & Engineering Insights | KoldSpec';
       document.title = blogTitle;
@@ -750,7 +777,10 @@ export default function App() {
       />
 
       {/* Hero Section */}
-      {activeNavView !== 'standards' && activeNavView !== 'blog' && activeNavView !== 'quote' && (
+      {!isLegalRoute &&
+        activeNavView !== 'standards' &&
+        activeNavView !== 'blog' &&
+        activeNavView !== 'quote' && (
         <HeroSection
           searchQuery={filters.searchQuery}
           onSearchChange={(q) => setFilters({ ...filters, searchQuery: q })}
@@ -857,6 +887,30 @@ export default function App() {
                   navigate('/');
                 }}
                 prefilledMachine={quotePrefill}
+              />
+            }
+          />
+          <Route
+            path="/privacy-policy"
+            element={
+              <LegalPageView
+                mode="privacy"
+                onBackToDirectory={() => {
+                  setDirectorySubView('directory');
+                  navigate('/');
+                }}
+              />
+            }
+          />
+          <Route
+            path="/terms-of-service"
+            element={
+              <LegalPageView
+                mode="terms"
+                onBackToDirectory={() => {
+                  setDirectorySubView('directory');
+                  navigate('/');
+                }}
               />
             }
           />
@@ -980,6 +1034,22 @@ export default function App() {
             >
               Contact Us
             </button>
+            <span aria-hidden="true">·</span>
+            <Link
+              to="/privacy-policy"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link
+              to="/terms-of-service"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="hover:text-slate-900 transition-colors"
+            >
+              Terms of Service
+            </Link>
           </div>
           <div className="text-slate-400 text-[11px] font-mono">
             651 models · AHRI 810/820 verified

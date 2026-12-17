@@ -110,6 +110,21 @@ export function generateSitemapXml(
     <priority>0.9</priority>
   </url>`);
 
+  // 5. Legal & Compliance Pages
+  urls.push(`  <url>
+    <loc>${domain}/privacy-policy</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>`);
+
+  urls.push(`  <url>
+    <loc>${domain}/terms-of-service</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>`);
+
   // 3. Blog Articles
   for (const article of BLOG_ARTICLES) {
     let articleMod = lastmod;
