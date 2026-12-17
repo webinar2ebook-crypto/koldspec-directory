@@ -219,6 +219,28 @@ export const QuotePageView: React.FC<QuotePageViewProps> = ({
               />
             </div>
 
+            {/* Required Consent Checkbox */}
+            <div className="pt-1">
+              <label
+                htmlFor="field-consent"
+                className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition-colors"
+              >
+                <input
+                  id="field-consent"
+                  type="checkbox"
+                  name="consent"
+                  value="I consent to KoldSpec contacting me about my inquiry and sharing my information with a local commercial ice machine dealer to receive a quote."
+                  required
+                  className="mt-0.5 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20 cursor-pointer shrink-0 accent-blue-600"
+                />
+                <span className="text-xs text-slate-700 leading-relaxed">
+                  I consent to KoldSpec contacting me about my inquiry and sharing my information
+                  with a local commercial ice machine dealer to receive a quote.{' '}
+                  <span className="text-red-500 font-bold">*</span>
+                </span>
+              </label>
+            </div>
+
             {/* Direct Form Submit Button */}
             <div className="pt-2">
               <button
